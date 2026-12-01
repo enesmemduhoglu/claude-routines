@@ -48,6 +48,7 @@ Rutinin çalıştığı bulut ortamıyla ilgili teknik bulgular.
 - **`www.ekonomist.com.tr`, `www.hisse.net` ve `aposto.com` da `ENOTFOUND` döndürdü (13 Kasım 2026, ilk kez denendi).** `www.google.com` (Google Finance) da aynı gün yine `ENOTFOUND` ile bloklu çıktı — artık bu oturumda `WebFetch`'in hiçbir sitede çalışmadığını varsaymak, her gün tek tek denemekten daha verimli.
 - **`www.24saatgazetesi.com`, `www.gcmyatirim.com.tr`, `www.steelradar.com` ve `www.fxstreet.com.tr` de `ENOTFOUND` döndürdü (19 Kasım 2026, dördü de ilk kez denendi).** `www.google.com` yine aynı gün bloklu çıktı. Bu oturumda `WebFetch`'in hâlâ hiçbir sitede çalışmadığı varsayımı doğrulanmaya devam ediyor.
 - **`pricegold.net` ve `www.capital.com.tr` da `ENOTFOUND` döndürdü (25 Kasım 2026, ikisi de ilk kez denendi).** `www.google.com` yine aynı gün bloklu çıktı. `WebFetch`'in bu oturumda hiçbir sitede çalışmadığı varsayımı geçerliliğini sürdürüyor.
+- **`www.ekoturk.com` da `ENOTFOUND` döndürdü (1 Aralık 2026, ilk kez denendi).** `www.google.com` (Google Finance) yine aynı gün bloklu çıktı. `WebFetch`'in bu oturumda hiçbir sitede çalışmadığı varsayımı geçerliliğini sürdürüyor; iki aydan fazla süredir hiçbir gün çalışmadı.
 - **Bunun dışında `WebFetch` çoğu sitede çalışmıyor.** 25 Ağustos 2026'da denenen 10 adresin 10'u da bloklandı — resmî kaynaklar (TCMB, BEA) dahil. Varsayılan yöntem `WebSearch` özetleri olmalı; `WebFetch` sadece listede olmayan ve gerçekten kritik bir kaynak için tek denemelik son çare.
 
 ---
@@ -55,6 +56,12 @@ Rutinin çalıştığı bulut ortamıyla ilgili teknik bulgular.
 ## Günlük
 
 Yeni kayıtlar en üste. Format: tarih, ne yanlıştı, doğrusu, nasıl yakalandı.
+
+### 2026-12-01
+
+**İki Türk canlı veri sayfası (Ekoturk, Foreks/TCMB kurları) aynı anda aynı BIST 100 değerini (10.944,88) verirken gram altında %1,6 fark gösterdi (₺5.940,40 vs ₺6.034,235) — bültene girmeden yakalandı.** BIST ve dolar/euro rakamları iki kaynakta neredeyse birebirdi, yani aynı an okunuyordu; sadece gram farklıydı. Çözüm için önceki bültenin (30 Kasım, ₺5.976) gram değerine göre günlük değişim hesaplandı: 5.940,40 ile ons tarafında zaten süregelen düşüş eğilimiyle (Fed aralık faiz artırım beklentisi güçleniyor, haberler "altın geri çekiliyor" diyordu) uyumluydu; 6.034,235 ise anlatıyla ters yönde (yükseliş) olurdu. Düşük rakam (5.940,40) kullanıldı, ons da bundan gram/kur çaprazıyla türetildi (~$3.636) ve bültende bu rakamın doğrudan bir spot okuma değil çapraz türetme olduğu açıkça belirtildi. Yeni kural açılmadı (kurallar dolu, 15/15); mevcut kural 9/13'ün "günün anlatısıyla tutarlılık" ilkesinin bir uygulaması.
+
+**`WebSearch` bu sabah da genel tarihsiz sorgularla "1 Aralık 2026" rakamlarına ulaşamadı; sonuçların çoğu 1 Aralık 2025'e ait sayfalar getirdi (CNN Türk, NTV, BloombergHT, Capital.com.tr).** Site adı + tam tarihli başlık kalıbı bu kez de yalnızca kısmi sonuç verdi ("1 Aralık 2026" + BIST/dolar aramaları hâlâ 2025 sayfalarını öne çıkardı); asıl işe yarayan sorgu "döviz kurları yeni aya yükselişle başladı" gibi günün kendi haber başlığını tahmin eden bir arama oldu (Ekoturk). Yeni kural açılmadı; kural 5/9'un kapsamı.
 
 ### 2026-11-25
 
