@@ -48,6 +48,7 @@ Rutinin çalıştığı bulut ortamıyla ilgili teknik bulgular.
 - **`www.ekonomist.com.tr`, `www.hisse.net` ve `aposto.com` da `ENOTFOUND` döndürdü (13 Kasım 2026, ilk kez denendi).** `www.google.com` (Google Finance) da aynı gün yine `ENOTFOUND` ile bloklu çıktı — artık bu oturumda `WebFetch`'in hiçbir sitede çalışmadığını varsaymak, her gün tek tek denemekten daha verimli.
 - **`www.24saatgazetesi.com`, `www.gcmyatirim.com.tr`, `www.steelradar.com` ve `www.fxstreet.com.tr` de `ENOTFOUND` döndürdü (19 Kasım 2026, dördü de ilk kez denendi).** `www.google.com` yine aynı gün bloklu çıktı. Bu oturumda `WebFetch`'in hâlâ hiçbir sitede çalışmadığı varsayımı doğrulanmaya devam ediyor.
 - **`pricegold.net` ve `www.capital.com.tr` da `ENOTFOUND` döndürdü (25 Kasım 2026, ikisi de ilk kez denendi).** `www.google.com` yine aynı gün bloklu çıktı. `WebFetch`'in bu oturumda hiçbir sitede çalışmadığı varsayımı geçerliliğini sürdürüyor.
+- **`www.tipranks.com` da `ENOTFOUND` döndürdü (2 Aralık 2026, ilk kez denendi).** `www.google.com` ve `www.fxstreet.com` (ikisi de zaten listede) yine aynı gün bloklu çıktı. `WebFetch`'in bu oturumda hiçbir sitede çalışmadığı varsayımı geçerliliğini sürdürüyor.
 - **Bunun dışında `WebFetch` çoğu sitede çalışmıyor.** 25 Ağustos 2026'da denenen 10 adresin 10'u da bloklandı — resmî kaynaklar (TCMB, BEA) dahil. Varsayılan yöntem `WebSearch` özetleri olmalı; `WebFetch` sadece listede olmayan ve gerçekten kritik bir kaynak için tek denemelik son çare.
 
 ---
@@ -55,6 +56,14 @@ Rutinin çalıştığı bulut ortamıyla ilgili teknik bulgular.
 ## Günlük
 
 Yeni kayıtlar en üste. Format: tarih, ne yanlıştı, doğrusu, nasıl yakalandı.
+
+### 2026-12-02
+
+**`WebFetch` bu oturumda denenen 3 adresin 3'ünde de başarısız oldu (`www.google.com`, `www.fxstreet.com`, `www.tipranks.com`); sonuncusu ilk kez denendi.** → Operasyon notlarına eklendi. Bülten tamamen `WebSearch` özetleriyle yazıldı.
+
+**Genel "2 Aralık 2026" + site adı sorguları (bloomberght, sözcü, ekoturk, capital.com.tr "döviz ve altın güne nasıl başladı") ısrarla 2025'in aynı tarihini veya Kasım 2026'yı getirdi; soruna ekstra ayırt edici bağlam kelimesi (kaynak adı + spesifik rakam, örn. "getmidas ... 2 Aralık Fed TCMB BIST 100 11.000") eklenince bugünün gerçek BIST/dolar/altın rakamlarına ulaşıldı.** Bu, 25 Kasım kaydındaki "tam tarih + site adı" dersinin bir uzantısı: salt tarih+site kombinasyonu yetmiyorsa, aramaya makalenin muhtemel içeriğinden (bir rakam, bir kurum adı) ek anahtar kelime eklemek arama motorunu doğru yıla/güne yönlendirebiliyor. Yeni kural açılmadı (kurallar dolu, 15/15); mevcut 5/9. kuralın "WebSearch'le çöz" ilkesinin bir inceltilmesi.
+
+**Gram/ons/kur çaprazı bu sabah ilk denemede tam tuttu (5.884 × 31,1035 ÷ 50,86 ≈ 3.600 — bağımsız kaynakların verdiği ons rakamıyla aynı).** Önceki bültende (1 Aralık) tutmayan/çelişkili çıkan çapraz, bugün temiz sonuç verdi; ekstra not gerekmedi.
 
 ### 2026-11-25
 
