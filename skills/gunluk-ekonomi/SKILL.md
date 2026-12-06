@@ -21,6 +21,8 @@ Saat dilimi: **Europe/Istanbul (UTC+3)**. Bültendeki bütün saatler TSİ olmal
 
 Hafta içi bir gün borsa tatilse (bayram vb.) yine günlük bülten gönderilir; BIST'in kapalı olduğu belirtilir.
 
+**Aynı gün ikinci çalışma.** Bugün zaten bir bülten gönderilmişse bu, kullanıcının elle başlattığı bir tekrar çalıştırmadır (test ya da yeniden deneme). Önceki maili "hatalı" sayma ve ona yanıt yazma. Format kuralları o mail gönderildikten sonra değişmiş olabilir. Bugünün bültenini **yeni bir mail** olarak, kendi konu satırıyla gönder. Önceki mailde gerçek bir veri hatası bulduysan bunu yeni bültenin sonuna *Düzeltme* notu olarak ekle.
+
 ## Temel prensip
 
 Amaç çok haber vermek değil. Amaç: kullanıcı bugün piyasalar hakkında bilmesi gerekeni **1 dakikada** öğrensin.
@@ -199,7 +201,7 @@ HTML mail, telefonda rahat okunmalı: tek sütun, `max-width:600px`, inline CSS,
 - Emoji sadece bölüm başlıklarında — başka yerde kullanma
 - Tabloyu sadece gerçekten faydalıysa kullan (piyasa özeti ve gelişmeler listesi için uygun)
 
-`body` alanına aynı içeriğin **düz metin karşılığını** da koy.
+`body` alanına aynı içeriğin **düz metin karşılığını** da koy. `htmlBody`'ye HTML'i escape etmeden yaz (`<div>`, `&lt;div&gt;` değil). HTML içinde Markdown sözdizimi (`[metin](link)`, `**kalın**`) kullanma; link için `<a href>`, kalın için `<strong>`.
 
 Sonda tek satır: kaynaklar + *"Bu bülten yatırım tavsiyesi değildir."* Kaynaklar satırı kısa olsun: piyasa verisi için "Yahoo Finance, gold-api, TCMB", haberler için en fazla 4–5 ana kaynak. Her haber sitesini tek tek sayma.
 
