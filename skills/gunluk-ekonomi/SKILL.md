@@ -104,6 +104,19 @@ Her gelişme için sor: *bu, kullanıcının bugün piyasaları anlamasına ger�
 8. **Beklenti ≠ gerçekleşen.** İkisini ayır. Rakam bulunamıyorsa uydurma, "veri yok" de.
 9. **Haberin tarihini kontrol et, özellikle "dün/bugün/hafta sonu" diye sunacaksan.** Arama motorları eski haberi bugünün tarihiyle servis ediyor. Özel durum, **Fed konuşma yasağı (blackout):** FOMC toplantısından önceki ikinci cumartesiden toplantıdan sonraki perşembeye kadar Fed yetkilileri para politikası hakkında konuşmaz. Bu dönemde "Fed yetkilisi X dedi" haberi görürsen büyük ihtimalle eski bir konuşmadır. Tarihini doğrulamadan kullanma.
 
+## Adım 2b — Uzun vade kontrolü ("Alınır mı?")
+
+Her çalışmada, bülteni yazmadan önce:
+
+1. **`skills/gunluk-ekonomi/uzun-vade.md`** (kurallar) ve **`notes/uzun-vadeli.md`** (canlı planlar) dosyalarını oku.
+2. `python3 scripts/uzun_vade.py --mevduat <net %> --tufe <yıllık %> --beklenen-tufe <%> --gecmis-mevduat <%>` çalıştır. Değerler plan dosyasının başlığındaki "Varsayımlar"dadır.
+3. Günün haberlerini ve verisini her varlığın **"görüşü değiştirir"** koşullarıyla karşılaştır.
+   - **Koşul tetiklenmediyse** görüş aynen taşınır, plan dosyasına dokunulmaz.
+   - **Tetiklendiyse** görüşü güncelle, karneye ve değişiklik günlüğüne yaz, bültende "DEĞİŞTİ" diye göster.
+   - Görüş günlük fiyat hareketiyle değişmez (kararlılık kuralları `uzun-vade.md`'de).
+4. **Cumartesi** haftalık tam gözden geçirme günüdür: mevduat faizini güncelle, tezleri ve koşulları baştan değerlendir. Ayın ilk Cumartesi'si karneyi hesapla.
+5. Plan dosyası yoksa ya da boşsa bölüm 7'yi "Planlar hazırlanıyor" diye tek satırla geç ve durumu çalışma özetinde belirt. Planları sıfırdan kurmak ayrı bir iştir.
+
 ## Adım 3 — E-posta
 
 Konu (hafta içi): `📈 Günlük Ekonomi — [tarih, örn: 25 Ağustos 2026]`. Hafta sonu konuları ve bölümleri aşağıda, "Hafta sonu bültenleri"nde.
@@ -137,6 +150,8 @@ Gram hareketini **mutlaka ayrıştır**: ons kaynaklı mı, kur kaynaklı mı?
 **6. 🌍 DÜNYA PİYASALARI** — en fazla 2–3 cümle.
 Her endeksi listeleme; sadece anlamlı hareket ve Türkiye/altın için önemli olan.
 
+**7. 🧭 ALINIR MI? · 1–3 yıl · TL bazlı** — ayrı bir kart, 3 satır (altın, gümüş, dolar), her satır en fazla 1 satır. Görüş, kısa gerekçe ve "değişmedi (x tarihinden beri)" ya da "DEĞİŞTİ: X → Y". Kartın altında sabit uyarı metni ve plan dosyasının linki. Biçim, ölçek ve uyarı metni **`skills/gunluk-ekonomi/uzun-vade.md`**'de. Görüşler `notes/uzun-vadeli.md` ile birebir aynı olmalı.
+
 ### Kullanılmayacak bölümler
 
 - ❌ "📅 Bu hafta takip edilecekler" — günlük bültenden kaldırıldı. Kritik olan, saatiyle bölüm 3'e madde olarak girer. Haftanın tamamı Pazar'ın "Haftaya Bakış"ında.
@@ -158,6 +173,7 @@ Amaç: kullanıcı biten haftayı **1 dakikada** özetlesin. Rakamlar Cuma kapan
 4. **🇹🇷 TÜRKİYE** — en fazla 3 cümle: BIST'in ve TL'nin haftası, varsa TCMB/veri.
 5. **🟡 ALTIN** — iki kutu (ons / gram, haftalık değişimle) + en fazla 2 cümle. Gramın haftalık hareketini ons ve kur etkisine ayrıştır (ons ve dolar/TL haftalık yüzdeleri scriptte).
 6. **🌍 DÜNYA** — en fazla 2 cümle: ABD endekslerinin, faizin ve doların haftası.
+7. **🧭 ALINIR MI?** — haftalık gözden geçirmenin sonucu: varlık başına 2–3 cümle (haftanın plana etkisi, mevduata göre durum). Ayın ilk Cumartesi'si karne satırı. Uyarı metni aynen.
 
 Gelecek haftanın takvimini **yazma**, o Pazar'ın işi.
 
@@ -170,6 +186,8 @@ Amaç: kullanıcı yeni haftada **neyin, ne zaman** olacağını **30 saniyede**
 1. **Tek cümlelik çıkarım** — haftanın ana teması, vurgulu kutuda. Örnek: *"Fed çarşamba, TCMB perşembe karar veriyor; haftanın yönünü bu iki karar belirleyecek."*
 2. **🗓️ HAFTANIN TAKVİMİ** — sadece piyasayı hareket ettirebilecek olaylar, kronolojik sırayla, en fazla 8 satır. Her satır: gün + TSİ saati + olay + beklenti (+ mevcut/önceki). Örnek: *"Çar 22:00 — Fed faiz kararı · beklenti +25 bp (%4,00–4,25) · mevcut %3,75–4,00"*. Kaynak: `scripts/takvim.py`, Türkiye olayları için arama. Her saat ve tarih iki kaynakla doğrulanır, gün adları `date` ile kontrol edilir. Tablo biçimi uygundur.
 3. **📰 HAFTA SONU GELİŞMELERİ** — 0–3 madde. Sadece hafta sonu olan ve Pazartesi piyasayı etkileyebilecek şeyler: OPEC+ toplantısı, jeopolitik gelişme, hükümet ya da merkez bankası açıklaması. Yoksa tek satır: "Hafta sonu piyasayı etkileyecek önemli bir gelişme olmadı."
+
+4. **🧭 ALINIR MI?** — hafta içiyle aynı 3 satırlık kart ve uyarı metni. Haftanın takvimindeki bir olay bir görüşün koşulunu tetikleyebilecekse satırda kısaca belirt ("Fed kararı koşulu tetikleyebilir").
 
 Türkiye, Altın ve Dünya bölümleri Pazar bülteninde yoktur.
 
@@ -185,7 +203,7 @@ Türkiye, Altın ve Dünya bölümleri Pazar bülteninde yoktur.
 
 **Ton:** sade, net, sakin, profesyonel, yatırımcı gözüyle. "Piyasalar uçtu", "altın coştu", "kriz geliyor" gibi sansasyonel dil yok. Olumlu/olumsuz gelişmeleri abartma.
 
-**Yatırım tavsiyesi verme.** "Altın al", "dolar sat", "BIST'e gir" gibi ifadeler yasak. Piyasa koşullarını açıkla, talimat verme.
+**Yatırım tavsiyesi verme (bölüm 1–6).** "Altın al", "dolar sat", "BIST'e gir" gibi ifadeler yasak. Piyasa koşullarını açıkla, talimat verme. **Tek istisna bölüm 7'dir** ("Alınır mı?"). O bölüm sadece `uzun-vade.md`'deki sabit ölçekle, koşullarla ve uyarı metniyle yazılır. Görüş ifadeleri bölüm 7'nin dışına taşmaz.
 
 **Belirsizlikte kesin konuşma.** Emin değilsen öyle yaz.
 
@@ -205,7 +223,9 @@ HTML mail, telefonda rahat okunmalı: tek sütun, `max-width:600px`, inline CSS,
 
 Sonda tek satır: kaynaklar + *"Bu bülten yatırım tavsiyesi değildir."* Kaynaklar satırı kısa olsun: piyasa verisi için "Yahoo Finance, gold-api, TCMB", haberler için en fazla 4–5 ana kaynak. Her haber sitesini tek tek sayma.
 
-## Adım 4 — Hata notlarını güncelle (mail gönderildikten sonra)
+## Adım 4 — Hata notlarını ve planı güncelle (mail gönderildikten sonra)
+
+**Plan dosyası:** Bugün `notes/uzun-vadeli.md` değiştiyse (görüş değişikliği, Cumartesi gözden geçirmesi, karne) aşağıdaki git akışına onu da ekle: `git add notes/uzun-vadeli.md`, commit mesajı `plan: <kısa özet>`. İki dosya da değiştiyse tek commit yeterli. Plan değişmediyse dosyaya dokunma.
 
 Bugün bir hata tespit ettiysen — kendi yaptığın, önceki bültende bulduğun ya da bir kaynağın yanılttığı bir şey — repodaki **`notes/hatalar.md`** dosyasına işle:
 
@@ -240,6 +260,7 @@ Aşağıdakiler **6 Aralık 2026** itibarıyla doğrudur. Tarih ilerledikçe de�
 - **Sıradaki FOMC: 8–9 Aralık 2026**, karar 9 Aralık 22:00 TSİ. Konuşma yasağı (blackout) 28 Kasım–10 Aralık.
 - **TCMB politika faizi %36.** Yılın son PPK toplantısı **10 Aralık 2026 Perşembe 14:00**, özeti 17 Aralık'ta yayımlanacak.
 - **Türkiye enflasyonu** (kasım 2026, 3 Aralık'ta açıklandı): TÜİK aylık %1,11, yıllık %30,08 (ekimde %29,77).
+- **TL mevduat faizi** (bölüm 7'nin kıyas ölçütü): 1–3 ay vadeli ağırlıklı ortalama Eylül 2026 sonunda ~%36,9 (brüt). Güncel değer ve net hali `notes/uzun-vadeli.md` başlığında; her Cumartesi güncellenir.
 - **Altında "rekor" derken dikkat.** Zirveler (29 Ocak 2026): **ons $5.602**, **gram ₺7.797**. Bugün ikisi de zirvenin çok altında. Rekor kontrolünü elle yapma, scriptin "Zirveye uzaklık" sütununa bak. Bu kural Dow, S&P, BIST ve gümüş için de geçerli.
 - **28 Şubat 2026'da ABD/İsrail–İran savaşı başladı.** Hürmüz Boğazı riski petrol ve altının ana jeopolitik değişkeni. Yaptırım gelişmeleri "düşük önem" filtresine takılmamalı.
 
@@ -260,4 +281,5 @@ Aşağıdakiler **6 Aralık 2026** itibarıyla doğrudur. Tarih ilerledikçe de�
 - Aynı bilgiyi iki bölümde tekrar ettim mi?
 - Bir gelişmenin nedenini gereğinden fazla kesin ifade ediyor muyum?
 - Tek cümlelik çıkarım gerçekten günü özetliyor mu?
-- Yatırım tavsiyesi içeren bir cümle kaldı mı?
+- Yatırım tavsiyesi içeren bir cümle bölüm 1–6'ya sızdı mı?
+- Bölüm 7: görüşler sabit ölçekten mi (Kademeli al / Düşüşte al / Bekle / Alma), plan dosyasıyla aynı mı, uyarı metni ve link var mı? Görüş değiştiyse dayanağı (tetiklenen koşul ya da Cumartesi gözden geçirmesi) var mı, karneye yazıldı mı?

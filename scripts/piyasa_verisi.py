@@ -108,12 +108,12 @@ def an(ts: dt.datetime) -> str:
 
 # --------------------------------------------------------------------------- Yahoo
 
-def yahoo(sym: str) -> dict:
+def yahoo(sym: str, aralik: str = "5y", aralik_adim: str = "1d") -> dict:
     q = urllib.parse.quote(sym)
     last_err = None
     for host in ("query1", "query2"):
         try:
-            raw = get(f"https://{host}.finance.yahoo.com/v8/finance/chart/{q}?range=5y&interval=1d")
+            raw = get(f"https://{host}.finance.yahoo.com/v8/finance/chart/{q}?range={aralik}&interval={aralik_adim}")
             res = json.loads(raw)["chart"]["result"][0]
             break
         except Exception as e:  # noqa: BLE001
