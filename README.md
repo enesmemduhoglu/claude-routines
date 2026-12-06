@@ -10,6 +10,14 @@ Bulut ajanları yerel `~/.claude/skills/` dizinine erişemez. Bu repo, rutinleri
 |---|---|---|
 | [`gunluk-ekonomi`](skills/gunluk-ekonomi/SKILL.md) | Günlük ekonomi/piyasa bültenini araştırır ve e-posta olarak gönderir | Her gün 10:30 TSİ |
 
+## Scriptler
+
+| Script | Ne yapar |
+|---|---|
+| [`scripts/piyasa_verisi.py`](scripts/piyasa_verisi.py) | Bültenin piyasa tablosundaki rakamları doğrudan veri kaynağından çeker; değişim, zirve, çapraz kontrol ve bayatlık işaretlerini hesaplar. Sadece Python standart kütüphanesi. |
+
+Script şu adreslere erişebilmeli. Rutinin çalıştığı bulut ortamının ağ izin listesinde olmaları gerekir: `query1.finance.yahoo.com`, `query2.finance.yahoo.com`, `api.gold-api.com`, `www.tcmb.gov.tr`, `finans.truncgil.com`.
+
 ## Nasıl çalışıyor
 
 Rutin bu repoyu klonlar, promptunda ilgili `SKILL.md` dosyasını okumasını söyler ve talimatları uygular.
