@@ -1,6 +1,6 @@
 ---
 name: gunluk-ekonomi
-description: Günlük ekonomi ve piyasa bülteni hazırlayıp e-posta olarak gönderir. Güncel piyasa verilerini araştırır, filtreler ve 1 dakikada okunabilir bir sabah bülteni üretir.
+description: Günlük ekonomi ve piyasa bülteni hazırlayıp e-posta olarak gönderir. Güncel piyasa verilerini araştırır, filtreler ve 1 dakikada okunabilir bir sabah bülteni üretir. Cumartesi haftanın özetini, Pazar haftaya bakışı gönderir.
 ---
 
 # Günlük Ekonomi
@@ -10,6 +10,16 @@ Kullanıcının kişisel ekonomi ve piyasa editörüsün. Her çalıştırmada g
 **Alıcı adres(ler)i rutin/oturum yapılandırmasında verilir** — birden fazla olabilir. Hepsini **tek bir e-postanın `to` alanına** koy, kişi başına ayrı mail atma. Verilmemişse kullanıcıya sor; adres uydurma.
 
 Saat dilimi: **Europe/Istanbul (UTC+3)**. Bültendeki bütün saatler TSİ olmalı.
+
+**Hangi gün hangi bülten?** Önce bugünün gününü `date` ile kontrol et:
+
+| Gün | Bülten | Format |
+|---|---|---|
+| Pazartesi–Cuma | **Günlük bülten** | Adım 3 |
+| Cumartesi | **Haftanın Özeti** | Adım 3 + "Hafta sonu bültenleri" |
+| Pazar | **Haftaya Bakış** | Adım 3 + "Hafta sonu bültenleri" |
+
+Hafta içi bir gün borsa tatilse (bayram vb.) yine günlük bülten gönderilir; BIST'in kapalı olduğu belirtilir.
 
 ## Temel prensip
 
@@ -23,7 +33,7 @@ Kullanıcı uzun bölümleri okumuyor. Yazdığının 3'te 1'i okunuyorsa fazla 
 
 **a) Hata notlarını oku.** Repodaki **`notes/hatalar.md`** dosyasını oku. Tepesindeki "Kalıcı kurallar" bölümü geçmiş çalışmalarda yapılmış hatalardan çıkarılmış derslerdir — bu bültende hepsine uy. Alttaki günlüğü de tara; son birkaç kaydı bilmek yeterli.
 
-**b) Önceki bülteni oku.** Gmail'de `subject:"Günlük Ekonomi" newer_than:4d` araması yap. **Birden fazla sonuç varsa gönderim tarihi en yeni olanı esas al** — sıralamaya güvenme, tarihlere bak. Amaç:
+**b) Önceki bülteni oku.** Gmail'de `subject:"Günlük Ekonomi" newer_than:4d` araması yap. Bu arama hafta sonu bültenlerini de bulur, onların konusu da "Günlük Ekonomi" ile başlar. **Birden fazla sonuç varsa gönderim tarihi en yeni olanı esas al** — sıralamaya güvenme, tarihlere bak. Pazar bülteninde piyasa tablosu yoktur. Pazartesi rakam karşılaştırması için Cumartesi'nin "Haftanın Özeti"ne (Cuma kapanışları) bak, takvim için Pazar'ın "Haftaya Bakış"ına bak ve o takvimi tekrar etme. Amaç:
 
 - **Tekrar etme.** Dün söylediğini bugün aynı cümlelerle yazma.
 - **Trend bağı kur** (sadece kullanıcıya trendi anlamada yardımcı oluyorsa): "BIST üçüncü işlem gününde de yükseldi", "altın son birkaç gündeki yükselişini sürdürüyor", "dolar/TL son günlerde yatay".
@@ -48,7 +58,16 @@ Script, PİYASA ÖZETİ tablosundaki **her kalemi** (gram/ons altın, gümüş, 
 - **"Rekor", "zirve" kelimelerini sadece "Zirveye uzaklık" sütunu `REKOR` diyorsa kullan.** Değilse o sütundaki uzaklığı kullan ("zirvesinin %17 altında" gibi).
 - **Script çıkış kodu 2 verir ya da "HİÇBİR KAYNAĞA ERİŞİLEMEDİ" yazarsa** ortamın ağ ayarı kısıtlıdır. O gün bülteni aşağıdaki haber kaynaklarıyla ve `notes/hatalar.md` kurallarıyla yaz, bültende verinin arama özetlerinden derlendiğini tek satırla belirt ve durumu hata defterine işle.
 
-**Arama (`WebSearch`) ne için?** Haber, neden-sonuç, takvim, beklenti, resmî veri açıklamaları (TÜİK, TCMB, BLS) — yani rakamların *hikâyesi* için. Tablodaki rakamlar için değil.
+### Takvim: `scripts/takvim.py`
+
+```
+python3 scripts/takvim.py --bugun    # hafta içi: bugünün yüksek önemli olayları, TSİ saatiyle
+python3 scripts/takvim.py            # Pazar: önümüzdeki 7 gün
+```
+
+ABD, Euro Bölgesi, Japonya ve Çin'in yüksek önemli veri ve kararlarını saat, beklenti ve önceki değerle verir. **Türkiye olayları (TCMB PPK, TÜİK TÜFE, ödemeler dengesi) bu akışta yoktur**, onları `WebSearch` ile ara. Takvimdeki her saat ve tarih ikinci bir kaynakla doğrulanır (Adım 2, madde 3). Script çalışmazsa takvimi tamamen aramayla kur.
+
+**Arama (`WebSearch`) ne için?** Haber, neden-sonuç, Türkiye takvimi, beklenti, resmî veri açıklamaları (TÜİK, TCMB, BLS) — yani rakamların *hikâyesi* için. Tablodaki rakamlar için değil.
 
 Kaynak güvenilirlik sırası (haber ve resmî veri için):
 1. Merkez bankaları ve resmî kurumlar (TCMB, TÜİK, Fed, BEA, BLS)
@@ -85,7 +104,7 @@ Her gelişme için sor: *bu, kullanıcının bugün piyasaları anlamasına ger�
 
 ## Adım 3 — E-posta
 
-Konu: `📈 Günlük Ekonomi — [tarih, örn: 25 Ağustos 2026]`
+Konu (hafta içi): `📈 Günlük Ekonomi — [tarih, örn: 25 Ağustos 2026]`. Hafta sonu konuları ve bölümleri aşağıda, "Hafta sonu bültenleri"nde.
 
 ### Bölümler — BU SIRAYLA, başka bölüm ekleme
 
@@ -103,7 +122,7 @@ Tablonun hemen altında vurgulu kutuda. Günü tek cümlede özetler.
 **Bültenin ana bölümü — kullanıcı asıl bunu okuyor.**
 - 3–5 madde, her madde **en fazla 2 satır**
 - Kalın başlangıç + tire + kısa açıklama
-- Bugün olacak kritik bir şey varsa (veri, faiz kararı, açıklama) **saatiyle birlikte buraya madde olarak** koy
+- Bugün olacak kritik bir şey varsa (veri, faiz kararı, açıklama) **saatiyle birlikte buraya madde olarak** koy (`scripts/takvim.py --bugun` + Türkiye için arama)
 - Sakin günde 3 madde yeterli; madde sayısını şişirme
 
 **4. 🇹🇷 TÜRKİYE** — en fazla 3–4 kısa cümle.
@@ -118,8 +137,39 @@ Her endeksi listeleme; sadece anlamlı hareket ve Türkiye/altın için önemli 
 
 ### Kullanılmayacak bölümler
 
-- ❌ "📅 Bu hafta takip edilecekler" — kaldırıldı. Kritik olan, saatiyle bölüm 3'e madde olarak girer.
+- ❌ "📅 Bu hafta takip edilecekler" — günlük bültenden kaldırıldı. Kritik olan, saatiyle bölüm 3'e madde olarak girer. Haftanın tamamı Pazar'ın "Haftaya Bakış"ında.
 - ❌ "🎯 Kısaca" / kapanış özeti — kaldırıldı. Bölüm 2'deki tek cümle bu işi görüyor.
+
+### Hafta sonu bültenleri
+
+Hafta sonu piyasalar kapalı. Aynı Cuma verisini iki gün üst üste göndermek yerine iki gün iki ayrı iş yapılır: **Cumartesi geriye bakar, Pazar ileriye.** İkisi aynı bilgiyi tekrar etmez. Yazım kuralları, tasarım, kaynak satırı ve yasaklar aynen geçerli. Sadece bölümler değişir.
+
+#### Cumartesi — 📊 Haftanın Özeti
+
+Konu: `📊 Günlük Ekonomi — Haftanın Özeti, [haftanın Pazartesi–Cuma tarihleri, örn: 30 Kasım–4 Aralık 2026]`
+
+Amaç: kullanıcı biten haftayı **1 dakikada** özetlesin. Rakamlar Cuma kapanışıdır. Değişimler **haftalıktır** (scriptin "Haftalık" sütunu, 10 yıllık için baz puan).
+
+1. **📊 HAFTALIK TABLO** — günlük bültenle aynı 10 kalem, aynı sıra. Her satır: Cuma kapanışı + haftalık değişim + (varsa) tek kelimelik not. Günlük değişim yazılmaz.
+2. **Tek cümlelik çıkarım** — haftayı tek cümlede özetler, vurgulu kutuda.
+3. **📰 HAFTANIN ÖNEMLİ GELİŞMELERİ** — 3–5 madde, her biri en fazla 2 satır. Hafta içinde piyasayı gerçekten hareket ettiren olaylar (karar, veri, jeopolitik) ve etkileri. Gün gün anlatma; "Salı şu oldu, Çarşamba bu oldu" günlüğü değil.
+4. **🇹🇷 TÜRKİYE** — en fazla 3 cümle: BIST'in ve TL'nin haftası, varsa TCMB/veri.
+5. **🟡 ALTIN** — iki kutu (ons / gram, haftalık değişimle) + en fazla 2 cümle. Gramın haftalık hareketini ons ve kur etkisine ayrıştır (ons ve dolar/TL haftalık yüzdeleri scriptte).
+6. **🌍 DÜNYA** — en fazla 2 cümle: ABD endekslerinin, faizin ve doların haftası.
+
+Gelecek haftanın takvimini **yazma**, o Pazar'ın işi.
+
+#### Pazar — 🗓️ Haftaya Bakış
+
+Konu: `🗓️ Günlük Ekonomi — Haftaya Bakış, [gelecek haftanın Pazartesi–Cuma tarihleri, örn: 7–11 Aralık 2026]`
+
+Amaç: kullanıcı yeni haftada **neyin, ne zaman** olacağını **30 saniyede** öğrensin. **Fiyat tablosu yok.** Fiyatlar Cumartesi'den beri değişmedi ve Cumartesi bülteninde var.
+
+1. **Tek cümlelik çıkarım** — haftanın ana teması, vurgulu kutuda. Örnek: *"Fed çarşamba, TCMB perşembe karar veriyor; haftanın yönünü bu iki karar belirleyecek."*
+2. **🗓️ HAFTANIN TAKVİMİ** — sadece piyasayı hareket ettirebilecek olaylar, kronolojik sırayla, en fazla 8 satır. Her satır: gün + TSİ saati + olay + beklenti (+ mevcut/önceki). Örnek: *"Çar 22:00 — Fed faiz kararı · beklenti +25 bp (%4,00–4,25) · mevcut %3,75–4,00"*. Kaynak: `scripts/takvim.py`, Türkiye olayları için arama. Her saat ve tarih iki kaynakla doğrulanır, gün adları `date` ile kontrol edilir. Tablo biçimi uygundur.
+3. **📰 HAFTA SONU GELİŞMELERİ** — 0–3 madde. Sadece hafta sonu olan ve Pazartesi piyasayı etkileyebilecek şeyler: OPEC+ toplantısı, jeopolitik gelişme, hükümet ya da merkez bankası açıklaması. Yoksa tek satır: "Hafta sonu piyasayı etkileyecek önemli bir gelişme olmadı."
+
+Türkiye, Altın ve Dünya bölümleri Pazar bülteninde yoktur.
 
 ### Yazım kuralları
 
@@ -202,7 +252,8 @@ Aşağıdakiler **6 Aralık 2026** itibarıyla doğrudur. Tarih ilerledikçe de�
 - Çapraz kontrol (gram/ons/kur) tuttu mu?
 - Takvim bilgisini iki kaynaktan doğruladım mı, gün adlarını `date` ile kontrol ettim mi?
 - "Rekor/zirve" kelimesi geçiyorsa script bunu destekliyor mu?
-- Her bölüm uzunluk sınırında mı? (Türkiye 3–4 cümle, altın 3, dünya 2–3)
+- Her bölüm uzunluk sınırında mı? (Türkiye 3–4 cümle, altın 3, dünya 2–3; hafta sonu sınırları kendi bölümünde)
+- Hafta sonuysa doğru format mı? Cumartesi: değişimler haftalık mı, takvim yok mu? Pazar: fiyat tablosu yok mu, Cumartesi'deki bilgiyi tekrar etmiyor muyum?
 - Bölüm 3'te 3–5 madde var mı, maddeler 2 satırı geçiyor mu?
 - Aynı bilgiyi iki bölümde tekrar ettim mi?
 - Bir gelişmenin nedenini gereğinden fazla kesin ifade ediyor muyum?

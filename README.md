@@ -8,15 +8,16 @@ Bulut ajanları yerel `~/.claude/skills/` dizinine erişemez. Bu repo, rutinleri
 
 | Skill | Ne yapar | Ne zaman |
 |---|---|---|
-| [`gunluk-ekonomi`](skills/gunluk-ekonomi/SKILL.md) | Günlük ekonomi/piyasa bültenini araştırır ve e-posta olarak gönderir | Her gün 10:30 TSİ |
+| [`gunluk-ekonomi`](skills/gunluk-ekonomi/SKILL.md) | Ekonomi/piyasa bültenini araştırır ve e-posta olarak gönderir. Hafta içi günlük bülten, Cumartesi haftanın özeti, Pazar haftaya bakış. | Her gün 10:30 TSİ |
 
 ## Scriptler
 
 | Script | Ne yapar |
 |---|---|
-| [`scripts/piyasa_verisi.py`](scripts/piyasa_verisi.py) | Bültenin piyasa tablosundaki rakamları doğrudan veri kaynağından çeker; değişim, zirve, çapraz kontrol ve bayatlık işaretlerini hesaplar. Sadece Python standart kütüphanesi. |
+| [`scripts/piyasa_verisi.py`](scripts/piyasa_verisi.py) | Bültenin piyasa tablosundaki rakamları doğrudan veri kaynağından çeker; değişim, zirve, çapraz kontrol ve bayatlık işaretlerini hesaplar. |
+| [`scripts/takvim.py`](scripts/takvim.py) | Yüksek önemli ekonomik takvim (ABD, Euro Bölgesi, Japonya, Çin), TSİ saatiyle. Türkiye olaylarını içermez. |
 
-Script şu adreslere erişebilmeli. Rutinin çalıştığı bulut ortamının ağ izin listesinde olmaları gerekir: `query1.finance.yahoo.com`, `query2.finance.yahoo.com`, `api.gold-api.com`, `www.tcmb.gov.tr`, `finans.truncgil.com`.
+İkisi de sadece Python standart kütüphanesini kullanır. Rutinin çalıştığı bulut ortamının ağ izin listesinde şu adresler olmalı: `query1.finance.yahoo.com`, `query2.finance.yahoo.com`, `api.gold-api.com`, `www.tcmb.gov.tr`, `finans.truncgil.com`, `nfs.faireconomy.media`.
 
 ## Nasıl çalışıyor
 
