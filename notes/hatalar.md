@@ -49,12 +49,17 @@ Rutinin çalıştığı bulut ortamıyla ilgili teknik bulgular.
 - **`www.24saatgazetesi.com`, `www.gcmyatirim.com.tr`, `www.steelradar.com` ve `www.fxstreet.com.tr` de `ENOTFOUND` döndürdü (19 Kasım 2026, dördü de ilk kez denendi).** `www.google.com` yine aynı gün bloklu çıktı. Bu oturumda `WebFetch`'in hâlâ hiçbir sitede çalışmadığı varsayımı doğrulanmaya devam ediyor.
 - **`pricegold.net` ve `www.capital.com.tr` da `ENOTFOUND` döndürdü (25 Kasım 2026, ikisi de ilk kez denendi).** `www.google.com` yine aynı gün bloklu çıktı. `WebFetch`'in bu oturumda hiçbir sitede çalışmadığı varsayımı geçerliliğini sürdürüyor.
 - **Bunun dışında `WebFetch` çoğu sitede çalışmıyor.** 25 Ağustos 2026'da denenen 10 adresin 10'u da bloklandı — resmî kaynaklar (TCMB, BEA) dahil. Varsayılan yöntem `WebSearch` özetleri olmalı; `WebFetch` sadece listede olmayan ve gerçekten kritik bir kaynak için tek denemelik son çare.
+- **`arastirma.isyatirim.com.tr` (İş Yatırım Kapanış Raporu PDF) `ENOTFOUND` döndürdü (6 Aralık 2026, ilk kez denendi).** Kurumun günlük kapanış raporu `WebSearch` özetlerinden bulunamadı; veriler başka kaynaklarla (Foreks, BloombergHT, haber siteleri) doğrulandı.
 
 ---
 
 ## Günlük
 
 Yeni kayıtlar en üste. Format: tarih, ne yanlıştı, doğrusu, nasıl yakalandı.
+
+### 2026-12-06
+
+**Pazar günü (hafta sonunun ikinci günü) bülten yine 4 Aralık Cuma kapanışıyla yazıldı; dünkü (5 Aralık, Cumartesi) bültenle rakamlar birebir aynı kaldı çünkü aradan geçen sürede hiçbir piyasa açılmadı.** BIST (10.922,46 ▲%0,31, haftalık ▼%0,5), dolar/TL (50,99), euro/TL (çapraz: 1,084×50,99=55,27, dünkü 55,26 ile neredeyse örtüşüyor), ABD endeksleri (Nasdaq %2,37/Dow %0,77/S&P %1,47) ve Brent ($91,63 ▼%1,4) için bağımsız kaynaklarla (Foreks, BloombergHT, La Nación/Swissinfo, Nation Thailand) yeniden çapraz doğrulama yapıldı, hepsi dünkü bültenin rakamlarını teyit etti — tekrar değil, doğrulama. Bültende bu, "ikinci gündür kapalı, rakamlar dünkü bültenle aynı" notuyla açıkça belirtildi, sessizce kopyalanmadı. Hiç doğrulanmış sayısal hata çıkmadı, düzeltme notu konmadı. `arastirma.isyatirim.com.tr` ilk kez denendi ve `ENOTFOUND` döndü → Operasyon notlarına eklendi.
 
 ### 2026-11-25
 
