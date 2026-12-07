@@ -57,6 +57,10 @@ Rutinin çalıştığı bulut ortamıyla ilgili teknik bulgular.
 
 Yeni kayıtlar en üste. Format: tarih, ne yanlıştı, doğrusu, nasıl yakalandı.
 
+### 2026-12-07
+
+**5 ve 6 Aralık sabah bültenlerinde TCMB PPK kararı "10 Aralık Çarşamba" yazılmıştı; doğrusu 10 Aralık Perşembe, 14:00 TSİ** (`date -d 2026-12-10 +%A` → Thursday). 6 Aralık bülteni aynı metinde hem "perşembe TCMB" hem "10 Aralık Çarşamba" diyordu, yani aynı tarihe iki farklı gün adı verilmişti (SKILL Adım 2 madde 3). Haftaya Bakış takvimi doğruydu. Adım 0b'de önceki bültenler okunurken yakalandı ve 7 Aralık bültenine *Düzeltme* notu kondu. Kalıcı kural açılmadı: kural SKILL.md'de zaten var, bu kez uygulanmamıştı. Gün adı yazan her cümleyi `date` ile kontrol et.
+
 ### 2026-12-06
 
 **Pazar günü (hafta sonunun ikinci günü) bülten yine 4 Aralık Cuma kapanışıyla yazıldı; dünkü (5 Aralık, Cumartesi) bültenle rakamlar birebir aynı kaldı çünkü aradan geçen sürede hiçbir piyasa açılmadı.** BIST (10.922,46 ▲%0,31, haftalık ▼%0,5), dolar/TL (50,99), euro/TL (çapraz: 1,084×50,99=55,27, dünkü 55,26 ile neredeyse örtüşüyor), ABD endeksleri (Nasdaq %2,37/Dow %0,77/S&P %1,47) ve Brent ($91,63 ▼%1,4) için bağımsız kaynaklarla (Foreks, BloombergHT, La Nación/Swissinfo, Nation Thailand) yeniden çapraz doğrulama yapıldı, hepsi dünkü bültenin rakamlarını teyit etti — tekrar değil, doğrulama. Bültende bu, "ikinci gündür kapalı, rakamlar dünkü bültenle aynı" notuyla açıkça belirtildi, sessizce kopyalanmadı. Hiç doğrulanmış sayısal hata çıkmadı, düzeltme notu konmadı. `arastirma.isyatirim.com.tr` ilk kez denendi ve `ENOTFOUND` döndü → Operasyon notlarına eklendi.
