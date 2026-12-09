@@ -57,6 +57,10 @@ Rutinin çalıştığı bulut ortamıyla ilgili teknik bulgular.
 
 Yeni kayıtlar en üste. Format: tarih, ne yanlıştı, doğrusu, nasıl yakalandı.
 
+### 2026-12-09
+
+**`piyasa_verisi.py` Brent için sahte bir ▼%2,44 (haftalık ▼%7,12) verdi; gerçek hareket ▲%0,2'ydi.** Yahoo'nun `BZ=F` serisi ayın ortasında (9 Ara 06:00 TSİ) bir sonraki kontrata geçti: seri 90,52 → 88,16'ya basamak yaptı, aynı anda WTI (`CL=F`) yataydı. Script günlük yüzdeyi eski kontratın kapanışına (90,75) göre hesapladı; doğru baz yeni kontratın önceki kapanışı (Yahoo `meta.previousClose` 88,34). Scriptin vade uyarısı yalnızca |günlük| > %4'te çalıştığı için uyarı da çıkmadı. 15 dakikalık seri çekilerek yakalandı; bültende $88,50 ▲%0,2 ve "yeni vade" notuyla verildi. **Kullanıcıya öneri (script insan dosyası):** Brent için `chartPreviousClose` ile `meta.previousClose` farklıysa vade geçişi uyarısı ver ve günlük yüzdeyi `previousClose`'tan hesapla; eşiği %4'ten düşür ya da WTI ile karşılaştır. Kalıcı kural 14 vade kontrolünü zaten kapsıyor, yeni kural açılmadı.
+
 ### 2026-12-07
 
 **5 ve 6 Aralık sabah bültenlerinde TCMB PPK kararı "10 Aralık Çarşamba" yazılmıştı; doğrusu 10 Aralık Perşembe, 14:00 TSİ** (`date -d 2026-12-10 +%A` → Thursday). 6 Aralık bülteni aynı metinde hem "perşembe TCMB" hem "10 Aralık Çarşamba" diyordu, yani aynı tarihe iki farklı gün adı verilmişti (SKILL Adım 2 madde 3). Haftaya Bakış takvimi doğruydu. Adım 0b'de önceki bültenler okunurken yakalandı ve 7 Aralık bültenine *Düzeltme* notu kondu. Kalıcı kural açılmadı: kural SKILL.md'de zaten var, bu kez uygulanmamıştı. Gün adı yazan her cümleyi `date` ile kontrol et.
