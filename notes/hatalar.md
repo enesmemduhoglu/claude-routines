@@ -49,6 +49,7 @@ Rutinin çalıştığı bulut ortamıyla ilgili teknik bulgular.
 - **`www.24saatgazetesi.com`, `www.gcmyatirim.com.tr`, `www.steelradar.com` ve `www.fxstreet.com.tr` de `ENOTFOUND` döndürdü (19 Kasım 2026, dördü de ilk kez denendi).** `www.google.com` yine aynı gün bloklu çıktı. Bu oturumda `WebFetch`'in hâlâ hiçbir sitede çalışmadığı varsayımı doğrulanmaya devam ediyor.
 - **`pricegold.net` ve `www.capital.com.tr` da `ENOTFOUND` döndürdü (25 Kasım 2026, ikisi de ilk kez denendi).** `www.google.com` yine aynı gün bloklu çıktı. `WebFetch`'in bu oturumda hiçbir sitede çalışmadığı varsayımı geçerliliğini sürdürüyor.
 - **Bunun dışında `WebFetch` çoğu sitede çalışmıyor.** 25 Ağustos 2026'da denenen 10 adresin 10'u da bloklandı — resmî kaynaklar (TCMB, BEA) dahil. Varsayılan yöntem `WebSearch` özetleri olmalı; `WebFetch` sadece listede olmayan ve gerçekten kritik bir kaynak için tek denemelik son çare.
+- **`scripts/piyasa_verisi.py` kurlarda (USDTRY=X, EURTRY=X, EURUSD=X) günlük yüzdeyi yanlış bazla hesaplıyor (11 Aralık 2026).** Yahoo'nun döviz günlük mumlarında "kapanış" mumun başındaki (gece yarısı civarı) anlık değer; script bunu önceki kapanış sanıyor. Sonuç: "Günlük" sütunu dünkü kapanışa değil dünkü sabaha göre. Sert hareket günlerinde yön bile ters çıkabilir. Geçici çözüm: kur yüzdelerini Yahoo saatlik serisinden (`interval=1h`) önceki akşamın 23:00 TSİ değerine göre hesapla ve Euro/TL% ≈ EUR/USD% + Dolar/TL% tutarlılığını kontrol et. Gram altın ayrıştırmasının kur kısmı da bu hatadan etkileniyor. Script düzeltmesini kullanıcı yapar.
 - **`arastirma.isyatirim.com.tr` (İş Yatırım Kapanış Raporu PDF) `ENOTFOUND` döndürdü (6 Aralık 2026, ilk kez denendi).** Kurumun günlük kapanış raporu `WebSearch` özetlerinden bulunamadı; veriler başka kaynaklarla (Foreks, BloombergHT, haber siteleri) doğrulandı.
 
 ---
@@ -56,6 +57,10 @@ Rutinin çalıştığı bulut ortamıyla ilgili teknik bulgular.
 ## Günlük
 
 Yeni kayıtlar en üste. Format: tarih, ne yanlıştı, doğrusu, nasıl yakalandı.
+
+### 2026-12-11
+
+**Script kurlarda yanlış günlük yüzde verdi, bültene girmeden yakalandı.** `piyasa_verisi.py` EUR/USD ▼%0,88, Euro/TL ▼%0,69, Dolar/TL ▲%0,39 gösterdi. Oysa 10 Aralık akşam kapanışına göre (Yahoo saatlik seri, 23:00 TSİ) doğrusu EUR/USD ▲%0,33 (1,0761→1,0796), Euro/TL ▲%0,44 (55,06→55,30), Dolar/TL ▲%0,22 (51,09→51,20). Euro'daki ~%1'lik düşüş dün ABD TÜFE'si sonrasında yaşanmıştı, bugün değil. Hata iki yoldan yakalandı: Euro/TL yüzdesi EUR/USD ve Dolar/TL yüzdelerinin toplamını tutmuyordu, Capital de dolar/TL önceki kapanışını 51,0970 veriyordu. Bültende düzeltilmiş yüzdeler kullanıldı, tabloya da dipnot kondu. Gram altın günlük değişimi de ▼%0,95 yerine ▼%1,12 olarak yeniden hesaplandı. → Operasyon notlarına eklendi. Kalıcı kural açılmadı, çünkü kurallar 15/15 dolu.
 
 ### 2026-12-07
 
