@@ -57,6 +57,10 @@ Rutinin çalıştığı bulut ortamıyla ilgili teknik bulgular.
 
 Yeni kayıtlar en üste. Format: tarih, ne yanlıştı, doğrusu, nasıl yakalandı.
 
+### 2026-12-12
+
+**Dolar planının "Kademeli al" koşulu (TCMB rezervlerinde bir ayda 20 milyar $ üstü düşüş) plan kurulduğunda zaten gerçekleşmişti, 7–11 Aralık bültenleri bunu görmedi.** Brüt rezervler 6 Kasım haftasında 161,06, 27 Kasım haftasında 136,66 milyar $ (3 haftada −24,4; veri 3 Aralık'ta açıklandı), 4 Aralık haftasında 140,25 (4 haftada −20,8). Günlük kontroller koşulu sadece son haftalık değişime bakarak değerlendirmişti. Cumartesi gözden geçirmesinde yakalandı; dolar Alma → Bekle yapıldı, koşullar yeniden yazıldı. Ders: "bir ayda X düşüş" tipi koşullarda son 4 haftalık veriyi geriye doğru karşılaştır.
+
 ### 2026-12-07
 
 **5 ve 6 Aralık sabah bültenlerinde TCMB PPK kararı "10 Aralık Çarşamba" yazılmıştı; doğrusu 10 Aralık Perşembe, 14:00 TSİ** (`date -d 2026-12-10 +%A` → Thursday). 6 Aralık bülteni aynı metinde hem "perşembe TCMB" hem "10 Aralık Çarşamba" diyordu, yani aynı tarihe iki farklı gün adı verilmişti (SKILL Adım 2 madde 3). Haftaya Bakış takvimi doğruydu. Adım 0b'de önceki bültenler okunurken yakalandı ve 7 Aralık bültenine *Düzeltme* notu kondu. Kalıcı kural açılmadı: kural SKILL.md'de zaten var, bu kez uygulanmamıştı. Gün adı yazan her cümleyi `date` ile kontrol et.
