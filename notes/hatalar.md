@@ -18,7 +18,7 @@ Her bültende geçerli. En fazla 15 madde — doluysa eskiyen bir maddeyi çıka
 6. **Bir veriyi "bugün açıklandı" diye yazmadan önce kurumun yayım tarihini doğrula.** Haber siteleri TÜİK/TCMB verilerini günler sonra yeniden servis ediyor; aylık anket verilerinde (RKGE, KKO, tüketici güveni) haber tarihi ≠ yayım tarihi.
 7. **Bir kapanış rakamını ancak doğrulayabiliyorsan "kapanış" diye yaz.** Rutin 18:00'den önce çalışıyorsa BIST kapanışı henüz yayınlanmamış olur; son doğrulanan gün içi değeri saatiyle ver ve kapanışın doğrulanamadığını belirt.
 8. **Arama motoru özetleri bir önceki günün borsa/açılış rakamını "bugün" diye sunuyor.** Bir açılış veya kapanış rakamını kullanmadan önce bilinen önceki kapanışla ya da dünkü bültenle çapraz kontrol et; yüzde değişim tutmuyorsa rakam başka bir güne aittir.
-9. **Endeks/kur birincil kaynağı Google Finance'tir (SKILL Adım 1) ama sık bloklanıyor** — güncel durumu Operasyon notları'ndan kontrol et. Erişilebiliyorsa gün içi canlı değeri ve saat damgasını kullan, değişim yüzdesini "Previous close"tan kendin hesapla. Rutin BIST açılışından (10:00) sonra çalışıyor — bu saatte BIST için "önceki kapanış" verme (SKILL Adım 2 madde 7); önceki kapanış sadece borsa gerçekten kapalıyken ya da hiçbir canlı kaynağa erişilemiyorken kullanılır, ikinci durumda neden bültende belirtilir.
+9. **Gün adı geçen her takvim cümlesini olay olay `scripts/takvim.py` çıktısıyla eşle.** Özellikle "Perşembe A, B ve C karar verecek" gibi toplu cümlelerde olaylardan biri başka güne düşebiliyor (7 Ara: TCMB Çarşamba yazıldı; 14 Ara: BoJ Perşembe yazıldı, doğrusu Cuma). Gün adını `date` ile, olayın tarihini takvimle tek tek kontrol et. *(Eski kural 9 — Google Finance birincil kaynak — kaldırıldı; birincil kaynak artık `scripts/piyasa_verisi.py`.)*
 10. **Bir haberdeki fiyat doğru olsa bile yüzde değişimi yanlış olabilir.** Türk haber siteleri seviyeyi doğru verip yanına "%6 yükseldi" gibi uydurma bir oran ekliyor (bazen alış-satış makasını "değişim" sanıyor). Yüzdeyi haberden alma; **önceki kapanışla kendin hesapla.**
 11. **Bir "açılış/kapanış" rakamının hangi güne ait olduğunu çarpma testiyle doğrula.** Bilinen önceki kapanış × (1 + iddia edilen %) = iddia edilen seviye ise rakam o güne aittir; tutmuyorsa başka bir güne aittir. Arama motorları BIST açılışlarını sürekli bir gün ileri tarihliyor. Aynı test **haftalık** yüzdeyle de yapılır: geçen cuma kapanışı × (1 + haftalık %) = bu cuma kapanışı. Cuma kapanışını doğrulamanın en güvenilir yolu budur. **Kurum verilerinde (TİM/Ticaret Bakanlığı ihracat, TÜİK) aynı testi kümülatif toplamla yap:** bilinen yılbaşından-önceki-aya toplam + iddia edilen aylık = iddia edilen kümülatif mi? Tutmuyorsa rakam **başka bir yıla** aittir — bu kurumların aynı başlıklı sayfaları her yıl tekrarlandığı için arama motoru eski yılı bugüne servis ediyor.
 12. **Borsa açıkken sana verilen "bugünkü kapanış" bir önceki günün kapanışıdır.** Arama özetleri saat 10–11'de "BIST 100 bugün %X düşüşle Y puandan kapattı" diyebiliyor. Rakamı atma — çarpma testiyle hangi güne ait olduğunu bul ve o günün kapanışı olarak kullan.
@@ -56,6 +56,12 @@ Rutinin çalıştığı bulut ortamıyla ilgili teknik bulgular.
 ## Günlük
 
 Yeni kayıtlar en üste. Format: tarih, ne yanlıştı, doğrusu, nasıl yakalandı.
+
+### 2026-12-15
+
+**14 Aralık bülteninde "Perşembe ECB, İngiltere ve Japonya merkez bankaları karar verecek" yazıldı; BoJ kararı Cuma 18 Aralık** (takvim.py: Cum 06:30 TSİ; BoJ toplantı takvimi 17–18 Aralık). 13 Aralık Haftaya Bakış doğruydu. Adım 0b'de yakalandı, 15 Aralık bültenine *Düzeltme* kondu. 7 Aralık'taki gün adı hatasının tekrarı → kalıcı kural 9.
+
+**12 Aralık Cumartesi gözden geçirmesi, 11 Aralık'ta yayımlanan TCMB Aralık Piyasa Katılımcıları Anketi'ni kaçırdı;** plan varsayımlarında hâlâ Kasım anketi var (12 ay sonrası TÜFE %24,04 → doğrusu %24,11; 12 ay sonrası kur 60,77 → 61,89). Görüşleri değiştirmiyor (beklenen kur artışı ~%19 → ~%21, eşik %35). Plan dosyasına hafta içi dokunulmadı; **19 Aralık Cumartesi varsayımlar güncellenmeli.** Ders: Cumartesi gözden geçirmesinde anketin o ay yayımlanıp yayımlanmadığını kontrol et (genelde ayın 2. haftası Cuma).
 
 ### 2026-12-12
 
