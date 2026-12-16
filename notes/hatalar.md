@@ -57,6 +57,10 @@ Rutinin çalıştığı bulut ortamıyla ilgili teknik bulgular.
 
 Yeni kayıtlar en üste. Format: tarih, ne yanlıştı, doğrusu, nasıl yakalandı.
 
+### 2026-12-16
+
+**`piyasa_verisi.py`'nin günlük yüzdeleri, Yahoo'nun 15 Aralık günlük kaydı yüzünden yanlıştı.** XU100.IS, DX-Y.NYB ve ^GSPC serilerinde 15 Ara bar'ı hiç yoktu (BIST "▲%0,23" 14 Ara kapanışına göreydi; doğrusu 10.896,56'ya göre ▲%0,13, AA ile teyit). USDTRY/EURUSD'nin 15 Ara "kapanışı" sabah seviyesinde kalmıştı (51,157 / 1,0743); saatlik seriye göre NY kapanışı ~51,26 / ~1,0767 → dolar/TL ▲%0,23 değil ▲%0,04, EUR/USD %0,00 değil ▼%0,22, euro/TL ▲%0,19 değil ▼%0,18 (yerel piyasa −%0,17 ile tutarlı). Yerel piyasa değişimiyle çelişki fark edilince saatlik seriyle düzeltildi, bültende dipnotla belirtildi. **Script düzeltme önerisi (kullanıcıya):** önceki kapanış için günlük bar'ın tarihini kontrol et; dünün bar'ı yoksa ya da FX kapanışı saatlik seriyle tutmuyorsa uyarı ver. Ders: script "Günlük" sütununu yerel piyasa "degisim" ve dünkü bültenle karşılaştır.
+
 ### 2026-12-15
 
 **14 Aralık bülteninde "Perşembe ECB, İngiltere ve Japonya merkez bankaları karar verecek" yazıldı; BoJ kararı Cuma 18 Aralık** (takvim.py: Cum 06:30 TSİ; BoJ toplantı takvimi 17–18 Aralık). 13 Aralık Haftaya Bakış doğruydu. Adım 0b'de yakalandı, 15 Aralık bültenine *Düzeltme* kondu. 7 Aralık'taki gün adı hatasının tekrarı → kalıcı kural 9.
