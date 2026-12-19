@@ -57,6 +57,10 @@ Rutinin çalıştığı bulut ortamıyla ilgili teknik bulgular.
 
 Yeni kayıtlar en üste. Format: tarih, ne yanlıştı, doğrusu, nasıl yakalandı.
 
+### 2026-12-19
+
+**12 Aralık Haftanın Özeti'nde Brent "$83,04 ▼%9,37" yazılmıştı: $83,04 Mart kontratının (BZH27) kapanışıydı, yüzde ise Şubat kontratının 4 Ara kapanışına ($91,63) göre hesaplanmıştı.** Ön vade Şubat (BZG27) haftayı $84,77'den ▼%7,49 kapatmıştı. Bugün `BZG27.NYM`/`BZH27.NYM` serileri karşılaştırılırken yakalandı, 19 Ara bültenine *Düzeltme* kondu. Script bugün de Brent'i $87,80 (Mart) verdi; tabloya Şubat uzlaşması $90,02 (haftalık ▲%6,19) kondu. Kural 14'ün Brent kontrat kontrolü **haftalık tabloda da** uygulanmalı.
+
 ### 2026-12-18
 
 **`piyasa_verisi.py` Brent için sahte ▼%2,41 verdi: Yahoo'nun `BZ=F` serisi canlı değerde Mart kontratına (BZH27, $87,40) geçmişti, önceki kapanış ise Şubat kontratının uzlaşmasıydı (BZG27, $89,66).** ICE'de ön vade hâlâ Şubat (31 Ara'ya kadar). Saatlik seride gece boyunca $87,4'te hiç hareket olmaması ve Reuters/FPJ'nin "Brent %0,2–0,3 düşüşle ~$89,4" demesi ele verdi; `BZG27.NYM` / `BZH27.NYM` sembolleriyle doğrulandı. Doğrusu $89,40 ▼%0,29 (haftalık ~+%5,5). Gönderimden önce düzeltildi, dipnot düşüldü. → Kural 14'e eklendi. **Script düzeltme önerisi (kullanıcıya):** Brent'te `BZ=F` yerine ICE ön vadesine karşılık gelen kontrat sembolünü kullan ya da canlı değer ile önceki kapanışın aynı kontrata ait olduğunu kontrol et.
@@ -68,6 +72,7 @@ Yeni kayıtlar en üste. Format: tarih, ne yanlıştı, doğrusu, nasıl yakalan
 **`piyasa_verisi.py`'nin günlük yüzdeleri, Yahoo'nun 15 Aralık günlük kaydı yüzünden yanlıştı.** XU100.IS, DX-Y.NYB ve ^GSPC serilerinde 15 Ara bar'ı hiç yoktu (BIST "▲%0,23" 14 Ara kapanışına göreydi; doğrusu 10.896,56'ya göre ▲%0,13, AA ile teyit). USDTRY/EURUSD'nin 15 Ara "kapanışı" sabah seviyesinde kalmıştı (51,157 / 1,0743); saatlik seriye göre NY kapanışı ~51,26 / ~1,0767 → dolar/TL ▲%0,23 değil ▲%0,04, EUR/USD %0,00 değil ▼%0,22, euro/TL ▲%0,19 değil ▼%0,18 (yerel piyasa −%0,17 ile tutarlı). Yerel piyasa değişimiyle çelişki fark edilince saatlik seriyle düzeltildi, bültende dipnotla belirtildi. **Script düzeltme önerisi (kullanıcıya):** önceki kapanış için günlük bar'ın tarihini kontrol et; dünün bar'ı yoksa ya da FX kapanışı saatlik seriyle tutmuyorsa uyarı ver. Ders: script "Günlük" sütununu yerel piyasa "degisim" ve dünkü bültenle karşılaştır.
 **17 Aralık'ta tekrarladı (→ kalıcı kural 14):** USDTRY/EURUSD'nin 16 Ara günlük bar'ı yine sabah değerinde (51,2349 / 1,0760) kaldı; script dolar/TL ▲%0,13, EUR/USD ▼%0,74, euro/TL ▼%0,50 verdi (DXY ▼%0,14 ile çelişiyordu). Saatlik seriye göre 00:00 TSİ kapanışı 51,2789 / 1,0670 / 54,6925 → doğrusu ▲%0,05 / ▲%0,09 / ▲%0,37 (yerel piyasa USD +%0,06, EUR +%0,31 ile tutarlı). Gönderimden önce düzeltildi, bültende dipnotla belirtildi. BIST, DXY, metaller ve Brent bar'ları bu kez doğruydu (Brent uzlaşması $86,18 iki kaynakla teyit).
 **18 Aralık'ta üçüncü kez:** 17 Ara FX bar'ı sabah değerinde (51,256 / 1,0672 / 54,753); DXY ▼%0,53 iken EUR/USD'nin yatay görünmesi ele verdi. Script ▲%0,31 / ▲%0,53 / ▲%0,79 dedi; 00:00 TSİ bazıyla (51,3448 / 1,0728 / 55,1150) doğrusu ▲%0,13 / %0,00 / ▲%0,13, gram ▼%0,97 değil ▼%1,14. Gönderimden önce düzeltildi, dipnot düşüldü. Artık her gün beklenen bir durum — script düzeltmesi gerekli.
+**19 Aralık (Cumartesi, haftalık):** 11 Ara FX bar'ı yine sabah değerindeydi (EUR/USD 1,0762; 00:00 TSİ 1,0786). Script haftalık EUR/USD ▼%0,86, euro/TL ▼%0,61 dedi (birbirini tutmuyordu); 00:00 TSİ bazıyla doğrusu ▼%1,09 / ▼%0,74, dolar/TL ▲%0,37. Haftalık yüzdeler de aynı hatadan etkileniyor.
 
 ### 2026-12-15
 
