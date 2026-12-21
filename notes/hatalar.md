@@ -49,6 +49,7 @@ Rutinin çalıştığı bulut ortamıyla ilgili teknik bulgular.
 - **`www.24saatgazetesi.com`, `www.gcmyatirim.com.tr`, `www.steelradar.com` ve `www.fxstreet.com.tr` de `ENOTFOUND` döndürdü (19 Kasım 2026, dördü de ilk kez denendi).** `www.google.com` yine aynı gün bloklu çıktı. Bu oturumda `WebFetch`'in hâlâ hiçbir sitede çalışmadığı varsayımı doğrulanmaya devam ediyor.
 - **`pricegold.net` ve `www.capital.com.tr` da `ENOTFOUND` döndürdü (25 Kasım 2026, ikisi de ilk kez denendi).** `www.google.com` yine aynı gün bloklu çıktı. `WebFetch`'in bu oturumda hiçbir sitede çalışmadığı varsayımı geçerliliğini sürdürüyor.
 - **Bunun dışında `WebFetch` çoğu sitede çalışmıyor.** 25 Ağustos 2026'da denenen 10 adresin 10'u da bloklandı — resmî kaynaklar (TCMB, BEA) dahil. Varsayılan yöntem `WebSearch` özetleri olmalı; `WebFetch` sadece listede olmayan ve gerçekten kritik bir kaynak için tek denemelik son çare.
+- **`nationthailand.com` ve `longbridge.com` da `ENOTFOUND` döndürdü (21 Aralık 2026, ilk kez denendi).** Yahoo API ve finans.truncgil.com (script) çalışıyor; haber siteleri için `WebSearch` özetleri yeterli oldu.
 - **`arastirma.isyatirim.com.tr` (İş Yatırım Kapanış Raporu PDF) `ENOTFOUND` döndürdü (6 Aralık 2026, ilk kez denendi).** Kurumun günlük kapanış raporu `WebSearch` özetlerinden bulunamadı; veriler başka kaynaklarla (Foreks, BloombergHT, haber siteleri) doğrulandı.
 
 ---
@@ -56,6 +57,11 @@ Rutinin çalıştığı bulut ortamıyla ilgili teknik bulgular.
 ## Günlük
 
 Yeni kayıtlar en üste. Format: tarih, ne yanlıştı, doğrusu, nasıl yakalandı.
+
+### 2026-12-21
+
+**Script'in Pazartesi metal yüzdeleri Cumartesi bültenindeki Cuma spot kapanışıyla tutmadı.** Ons ▼%0,31 dedi (vadeli uzlaşma $3.677,9 bazı), oysa spot $3.657,75 → $3.652,70 = ▼%0,14; gümüşte ▲%0,56 dedi, spot $42,91 → $43,00 = ▲%0,21. `SI=F` Cuma günlük bar'ı ($42,746) kendi `previousClose`'uyla ($43,139) bile çelişiyordu. Vadeli uzlaşma (21:30 TSİ) Cuma gün sonu hareketini kapsamıyor. Bültende yüzdeler spot→spot hesaplandı, dipnot düşüldü (gram ▼%0,03). **Script düzeltme önerisi (kullanıcıya):** metal yüzdelerini spot serisinin önceki kapanışından hesapla ya da vadeli günlük bar ile `previousClose` farklıysa uyarı ver.
+**FX bar'ı dördüncü kez bayat (18 Ara, sabah değeri: EUR/USD 1,0731) — bu kez DXY de:** DX-Y.NYB Cuma bar'ı 106,29 (22:00 değeri), gün sonu 106,44. Script EUR/USD ▼%0,43 / DXY ▲%0,06 dedi (birbiriyle çelişiyor); 00:00 TSİ bazıyla doğrusu ▲%0,15 / ▼%0,08, euro/TL ▲%0,34 (yerel piyasa EUR +%0,20). Kural 14 uygulandı; DXY de aynı kontrole tabi tutulmalı.
 
 ### 2026-12-19
 
