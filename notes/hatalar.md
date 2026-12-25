@@ -64,6 +64,7 @@ Yeni kayıtlar en üste. Format: tarih, ne yanlıştı, doğrusu, nasıl yakalan
 ### 2026-12-18
 
 **`piyasa_verisi.py` Brent için sahte ▼%2,41 verdi: Yahoo'nun `BZ=F` serisi canlı değerde Mart kontratına (BZH27, $87,40) geçmişti, önceki kapanış ise Şubat kontratının uzlaşmasıydı (BZG27, $89,66).** ICE'de ön vade hâlâ Şubat (31 Ara'ya kadar). Saatlik seride gece boyunca $87,4'te hiç hareket olmaması ve Reuters/FPJ'nin "Brent %0,2–0,3 düşüşle ~$89,4" demesi ele verdi; `BZG27.NYM` / `BZH27.NYM` sembolleriyle doğrulandı. Doğrusu $89,40 ▼%0,29 (haftalık ~+%5,5). Gönderimden önce düzeltildi, dipnot düşüldü. → Kural 14'e eklendi. **Script düzeltme önerisi (kullanıcıya):** Brent'te `BZ=F` yerine ICE ön vadesine karşılık gelen kontrat sembolünü kullan ya da canlı değer ile önceki kapanışın aynı kontrata ait olduğunu kontrol et.
+**25 Aralık'ta tekrarladı:** script Brent'i $88,22 ▼%2,68 verdi (değer Mart/BZH27, baz Şubat/BZG27 $90,65); doğrusu Şubat $90,80 ▲%0,17. Aynı gün FX günlük bar'ı yine sabah değerindeydi (EUR/USD ▲%0,34 → 00:00 TSİ bazıyla ▲%0,05, euro/TL ▲%0,24 → ▲%0,04). İkisi de gönderimden önce düzeltildi, dipnot düşüldü. Script düzeltmesi hâlâ bekliyor.
 
 **Bir arama özeti haftalık işsizlik başvurularını "17 Aralık: 181 bin, önceki 195 bin" diye verdi;** ikinci aramada 181 binin 28 Kasım haftasına ait olduğu, 5 Aralık haftasının 193 bin olduğu görüldü. 12 Aralık haftası verisi doğrulanamadı, bültene girmedi (kural 8/11 ailesi).
 
