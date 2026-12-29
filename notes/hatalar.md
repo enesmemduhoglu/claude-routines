@@ -64,6 +64,7 @@ Yeni kayıtlar en üste. Format: tarih, ne yanlıştı, doğrusu, nasıl yakalan
 **Script'in haftalık sütunu Noel haftasında yanlış baz kullandı.** Uluslararası piyasaların son günü 24 Ara (Perşembe) olduğu için `hafta_ref` = 17 Ara oldu: S&P ▲%3,26 (doğrusu 18 Ara'ya göre ▲%1,78), ons ▼%2,35 (▼%0,85), 10 yıllık +6 bp (+5), DXY ▲%0,01 (▼%0,21), Brent "$88,22 ▼%1,61" (Mart kontratı + 17 Ara Şubat bazı; doğrusu Şubat $90,80 ▲%0,87). Kur tarafında 18 Ara FX bar'ı yine sabah değerindeydi (EUR/USD ▼%0,25 → doğrusu ▲%0,33). Gönderimden önce seriden düzeltildi → kural 11'e not. **Script düzeltme önerisi:** haftalık baz = önceki haftanın son işlem günü.
 
 **28 Aralık'ta üç sorun birden tekrarladı (gönderimden önce düzeltildi, yeni kural yok):** `BZ=F` canlı değeri Mart'a ($88,17) geçmişken önceki kapanış Şubat'tı ($90,80) → sahte ▼%2,90; doğrusu BZG27 $90,68 ▼%0,13. `SI=F`'in 24 Ara bar'ı ($42,424) başka kontrata aitti → ▼%1,21; SIH27 ile ▼%1,97. 24 Ara FX bar'ı sabah değerindeydi → EUR/USD ▲%0,12 / euro/TL ▲%0,24 (DXY ▲%0,27 ile çelişiyordu); 26 Ara 00:00 TSİ bazıyla ▼%0,16 / ▲%0,02. Script düzeltmesi hâlâ bekliyor.
+**29 Aralık'ta üçü yine tekrarladı (gönderimden önce düzeltildi):** Brent $88,88 ▼%1,41 (Mart canlı / Şubat bazı) → BZG27 $90,76 ▲%0,68; gümüş ▲%3,00 → SIH27 ▲%2,15; EUR/USD ▼%0,27 / euro/TL ▼%0,25 (DXY ▲%0,05 ile çelişiyordu) → 00:00 TSİ bazıyla ▼%0,02 / ▲%0,04.
 
 ### 2026-12-19
 
